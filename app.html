@@ -5,22 +5,13 @@
 <script>
 /* تحديث خفيف — يتحقق من version.txt فقط بدون تحميل 3MB */
 (function(){
-  var BUILD="20260922g";
+  var BUILD="20261211_v3";
   window.IV_BUILD=BUILD;
   try{
-    if(navigator.serviceWorker){
-      navigator.serviceWorker.getRegistrations().then(function(rs){
-        (rs||[]).forEach(function(r){ try{r.unregister()}catch(e){} });
-      });
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
     }
   }catch(e0){}
-  try{
-    if(window.caches&&caches.keys){
-      caches.keys().then(function(ks){
-        (ks||[]).forEach(function(k){ try{caches.delete(k)}catch(e){} });
-      });
-    }
-  }catch(e1){}
   var flag="iv_forced_"+BUILD;
   if(sessionStorage.getItem(flag)==="1") {
     try{ localStorage.setItem("iv_last_build", BUILD); }catch(e){}
@@ -55,7 +46,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<!-- IV_BUILD: 20260922g -->
+<!-- IV_BUILD: 20261211_v3 -->
 <title>IV PRODUCTION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Mirza:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
@@ -877,6 +868,7 @@ html[data-theme=dark] .dock button .dock-ind{background:#e8c36a!important}
 }
 </style>
 
+<link rel="stylesheet" href="themes.css"/>
 </head>
 <body>
 <button type="button" class="exit-demo" id="exitDemo">خروج</button>
@@ -1867,6 +1859,12 @@ html[data-theme=dark] .dock button .dock-ind{background:#e8c36a!important}
   }
   function loadAudioParts(t){
     if(!t) return Promise.resolve('');
+    if(window.IVSmartStore && cloudDb){
+      return window.IVSmartStore.getAudioPlayableURL(t, cloudDb).then(function(u){
+        if(u){ audioMem[t.id]=u; return u; }
+        return '';
+      });
+    }
     if(audioMem[t.id]) return Promise.resolve(audioMem[t.id]);
     function isPlayable(s){
       s=String(s||'');
@@ -2145,6 +2143,7 @@ var $=function(id){return document.getElementById(id)};
     id=String(id);
     if(deletedTracks.indexOf(id)<0) deletedTracks.push(id);
     save('ivlive_deleted', deletedTracks);
+    try{ if(window.IVCloudSync && cloudOn && cloudDb && window.firebase) window.IVCloudSync.deleteEntity(cloudDb, firebase, 'tracks', id); }catch(eDel){}
   }
   function persistTracks(){
     tracks=(tracks||[]).filter(function(t){ return (deletedTracks||[]).indexOf(String(t.id))<0; });
@@ -2164,7 +2163,12 @@ var $=function(id){return document.getElementById(id)};
     if(!cloudOn) return;
     // كل أغنية بمستند مستقل — ما تنمسح إذا فشل ملخص tracks
     (tracks||[]).forEach(function(tr){
-      if(tr && tr.id) cloudPutTrackEntity(tr);
+      if(tr && tr.id){
+        cloudPutTrackEntity(tr);
+        if(window.IVCloudSync && window.firebase && (Date.now()-(+tr.updatedAt||+tr.createdAt||0))<120000){
+          window.IVCloudSync.publishEntity(cloudDb, firebase, 'tracks', tr.id, tr);
+        }
+      }
     });
     cloudGet('tracks').then(function(remote){
       if(remote && remote.length){
@@ -2254,6 +2258,12 @@ var $=function(id){return document.getElementById(id)};
       if(remote && remote.length) mergeNews(remote);
       (news||[]).forEach(function(n){ if(n && !n.updatedAt) n.updatedAt=nowTs(); });
       cloudPut('news', news);
+      try{
+        if(window.IVCloudSync && window.firebase && Array.isArray(news) && news.length){
+          var latestNews = news[0];
+          if(latestNews && latestNews.id) window.IVCloudSync.publishEntity(cloudDb, firebase, 'news', latestNews.id, latestNews);
+        }
+      }catch(eN3){}
     }).catch(function(){ cloudPut('news', news); });
   }
 
@@ -6059,6 +6069,70 @@ $('pub').onclick=function(){
   try{ if(window.__ivEntered){ var app=$("app"); if(app){ app.classList.add("show"); app.style.opacity="1"; app.style.display="flex"; } go("home"); renderAll(); } }catch(eBoot){}
 })();
 
+</script>
+
+<script src="theme-engine.js"></script>
+<script src="smart-store.js"></script>
+<script src="cloud-sync-v3.js"></script>
+<script>
+(function(){
+  'use strict';
+  if(window.IVThemeEngine){
+    window.IVThemeEngine.start();
+    var tb=document.getElementById('themeBtn');
+    if(tb){
+      tb.addEventListener('click', function(){
+        setTimeout(function(){
+          var cur=document.documentElement.getAttribute('data-theme')||'light';
+          window.IVThemeEngine.update({mode:cur});
+        }, 20);
+      });
+    }
+  }
+
+  function initV3Cloud(){
+    if(!window.firebase || !firebase.apps || !firebase.apps.length) return;
+    var db=firebase.firestore();
+    if(window.IVCloudSync){
+      window.IVCloudSync.flushOutbox(db, firebase);
+      window.addEventListener('online', function(){
+        window.IVCloudSync.flushOutbox(db, firebase);
+        if(window.IVSmartStore) window.IVSmartStore.flushStats(db, firebase);
+      });
+      document.addEventListener('visibilitychange', function(){
+        if(document.visibilityState==='hidden' && window.IVSmartStore){
+          window.IVSmartStore.flushStats(db, firebase);
+        }
+      });
+
+      window.IVCloudSync.startPulseListener(db, {
+        tracks: function(remoteList, count){
+          if(count>0 && typeof mergeTracks==='function' && Array.isArray(remoteList)){
+            mergeTracks(remoteList);
+            if(typeof renderAll==='function') try{ renderAll(); }catch(e){}
+          }
+        },
+        news: function(remoteList, count){
+          if(count>0 && typeof mergeNews==='function' && Array.isArray(remoteList)){
+            mergeNews(remoteList);
+            if(typeof renderNews==='function') try{ renderNews(); }catch(e){}
+          }
+        },
+        notifs: function(remoteList, count){
+          if(count>0 && typeof mergeNotifs==='function' && Array.isArray(remoteList)){
+            mergeNotifs(remoteList);
+          }
+        }
+      });
+    }
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', initV3Cloud);
+  } else {
+    initV3Cloud();
+  }
+})();
 </script>
 </body>
 </html>

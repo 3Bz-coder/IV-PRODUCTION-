@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1-Doc Global Pulse (1 read notifies all connected clients instantly)
+    match /iv_meta/pulse {
+      allow read, write: if true;
+    }
+    match /iv_config/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    match /tracks_v3/{trackId} {
+      allow read, write: if true;
+    }
+    match /news_v3/{newsId} {
+      allow read, write: if true;
+    }
+    match /notifs_v3/{notifId} {
+      allow read, write: if true;
+    }
+    match /events_v3/{eventId} {
+      allow read, write: if true;
+    }
+    match /votes_v3/{voteId} {
+      allow read, write: if true;
+    }
+    match /users_v3/{userId} {
+      allow read, write: if true;
+    }
+    // Legacy v2 collections preserved during migration window
+    match /iv/{docId} {
+      allow read, write: if true;
+    }
+    match /iv_audio/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

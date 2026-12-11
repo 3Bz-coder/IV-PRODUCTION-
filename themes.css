@@ -1,0 +1,178 @@
+/* ==========================================================================
+   IV PRODUCTION v3 — Multi-Axis Design Token Engine
+   Axes:
+     1) data-theme   : light | dark | oled | studio | ceremony
+     2) data-time    : dawn | morning | afternoon | sunset | night
+     3) data-period  : default | ramadan | eid | national | founding | winter
+     4) data-shape   : rounded | sharp | pill | bevel
+     5) data-surface : soft | glass | editorial | gold-foil
+     6) data-density : cozy | compact | masonry-3
+   ========================================================================== */
+
+:root {
+  /* Core Palette (Light / Warm Parchment Default — Backward compatible with v2) */
+  --bg: #efe6d6;
+  --bg-grad: radial-gradient(900px 420px at 50% -8%, #f5ebd8 0%, transparent 60%);
+  --card: #f7f1e6;
+  --card-2: #efe5d4;
+  --ink: #2a2118;
+  --mute: #7a6b5a;
+  --line: rgba(62, 42, 22, 0.12);
+  --a: #6b4a28;
+  --gold: #b8923a;
+  --good: #2a8a55;
+  --bad: #c44b43;
+  --nav: rgba(244, 236, 222, 0.94);
+  --shadow: 0 10px 28px rgba(42, 28, 12, 0.10);
+
+  /* Shape & Geometry Tokens */
+  --r-card: 20px;
+  --r-btn: 14px;
+  --r-pill: 999px;
+  --r-avatar: 50%;
+  --border-w: 1px;
+  --blur: 14px;
+  --card-bg-alpha: 1;
+  --grid-cols: 2;
+  --gap: 12px;
+  --pad-card: 14px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --dur: 0.25s;
+}
+
+/* ---------- 1. MODES (data-theme) ---------- */
+html[data-theme="dark"] {
+  --bg: #101018;
+  --bg-grad: radial-gradient(900px 420px at 50% -10%, rgba(232, 195, 106, 0.08), transparent 60%);
+  --card: #1a1a24;
+  --card-2: #222230;
+  --ink: #f3efe6;
+  --mute: #b3a898;
+  --line: rgba(255, 236, 210, 0.10);
+  --a: #e8c36a;
+  --gold: #e8c36a;
+  --nav: rgba(22, 22, 30, 0.92);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="oled"] {
+  --bg: #000000;
+  --bg-grad: none;
+  --card: #0c0c10;
+  --card-2: #14141b;
+  --ink: #ffffff;
+  --mute: #9494a8;
+  --line: rgba(255, 255, 255, 0.10);
+  --a: #f0c96d;
+  --gold: #f0c96d;
+  --nav: rgba(6, 6, 10, 0.96);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme="studio"] {
+  --bg: #0f1419;
+  --bg-grad: radial-gradient(700px 380px at 85% 0%, rgba(56, 189, 248, 0.14), transparent 60%);
+  --card: #171f27;
+  --card-2: #1f2a35;
+  --ink: #f0f6fc;
+  --mute: #8b9bb0;
+  --line: rgba(148, 163, 184, 0.14);
+  --a: #38bdf8;
+  --gold: #f59e0b;
+  --nav: rgba(15, 20, 25, 0.92);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+}
+
+html[data-theme="ceremony"] {
+  --bg: #120d06;
+  --bg-grad: radial-gradient(800px 420px at 50% -8%, rgba(232, 195, 106, 0.24), transparent 62%);
+  --card: #1d150b;
+  --card-2: #281d0f;
+  --ink: #fdf6e3;
+  --mute: #c9b48a;
+  --line: rgba(232, 195, 106, 0.22);
+  --a: #ffd670;
+  --gold: #ffd670;
+  --nav: rgba(18, 13, 6, 0.94);
+  --shadow: 0 14px 38px rgba(232, 195, 106, 0.14);
+}
+
+/* ---------- 2. TIME-OF-DAY ATMOSPHERE (data-time) ---------- */
+html[data-time="dawn"] {
+  --bg-grad: radial-gradient(900px 440px at 50% -10%, rgba(244, 162, 97, 0.18), transparent 65%);
+}
+html[data-time="morning"] {
+  --bg-grad: radial-gradient(900px 420px at 50% -8%, rgba(251, 191, 36, 0.12), transparent 60%);
+}
+html[data-time="afternoon"] {
+  --bg-grad: radial-gradient(900px 420px at 50% -8%, rgba(217, 119, 6, 0.10), transparent 60%);
+}
+html[data-time="sunset"] {
+  --bg-grad: radial-gradient(900px 460px at 50% -10%, rgba(234, 88, 12, 0.20), transparent 64%);
+  --gold: #e07a3f;
+}
+html[data-time="night"] {
+  --bg-grad: radial-gradient(900px 440px at 50% -10%, rgba(99, 102, 241, 0.14), transparent 62%);
+}
+
+/* ---------- 3. PERIODS / SEASONS (data-period) ---------- */
+html[data-period="ramadan"] {
+  --a: #d4af37;
+  --gold: #f5d061;
+  --bg-grad: radial-gradient(860px 440px at 50% -8%, rgba(212, 175, 55, 0.22), transparent 65%);
+}
+html[data-period="eid"] {
+  --a: #10b981;
+  --gold: #f59e0b;
+  --bg-grad: radial-gradient(860px 440px at 50% -8%, rgba(16, 185, 129, 0.18), transparent 65%);
+}
+html[data-period="national"] {
+  --a: #15803d;
+  --gold: #22c55e;
+  --bg-grad: radial-gradient(860px 440px at 50% -8%, rgba(21, 128, 61, 0.20), transparent 65%);
+}
+html[data-period="founding"] {
+  --a: #8b5a2b;
+  --gold: #c89d54;
+  --bg-grad: radial-gradient(860px 440px at 50% -8%, rgba(139, 90, 43, 0.20), transparent 65%);
+}
+html[data-period="winter"] {
+  --a: #60a5fa;
+  --gold: #93c5fd;
+  --bg-grad: radial-gradient(860px 440px at 50% -8%, rgba(96, 165, 250, 0.16), transparent 65%);
+}
+
+/* ---------- 4. SHAPES (data-shape) ---------- */
+html[data-shape="rounded"] { --r-card: 20px; --r-btn: 14px; --r-avatar: 50%; }
+html[data-shape="sharp"]   { --r-card: 4px;  --r-btn: 4px;  --r-avatar: 6px;  }
+html[data-shape="pill"]    { --r-card: 28px; --r-btn: 999px;--r-avatar: 50%;  }
+html[data-shape="bevel"]   { --r-card: 2px 18px 2px 18px; --r-btn: 2px 12px 2px 12px; --r-avatar: 16px; }
+
+/* ---------- 5. SURFACE STYLES (data-surface) ---------- */
+html[data-surface="glass"] .iv-card {
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: var(--border-w) solid var(--line);
+}
+html[data-surface="editorial"] .iv-card {
+  background: transparent;
+  border: var(--border-w) solid var(--line);
+  box-shadow: none;
+}
+html[data-surface="gold-foil"] .iv-card {
+  border: 1.5px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--gold) 12%, transparent);
+}
+
+/* ---------- 6. DENSITY (data-density) ---------- */
+html[data-density="compact"]   { --gap: 8px;  --pad-card: 10px; --grid-cols: 2; }
+html[data-density="cozy"]      { --gap: 12px; --pad-card: 14px; --grid-cols: 2; }
+html[data-density="masonry-3"] { --gap: 10px; --pad-card: 12px; --grid-cols: 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0.01s; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
