@@ -2,7 +2,7 @@
   "name": "IV PRODUCTION",
   "short_name": "IV",
   "description": "منصة إنتاج واستماع عربية للأعمال الأصلية، راديو IV، الألبومات، والجوائز الشهرية والسنوية.",
-  "start_url": "./",
+  "start_url": "./icon-dark.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -12,14 +12,14 @@
   "theme_color": "#101018",
   "icons": [
     {
-      "src": "assets/icons/icon-dark.png",
+      "src": "icon-dark.png",
       "sizes": "180x180",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "assets/icons/icon-dark.png",
-      "sizes": "512x512",
+      "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     }

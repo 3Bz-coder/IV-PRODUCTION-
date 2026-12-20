@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="IV"/>
+<meta name="application-name" content="IV"/>
+<meta name="theme-color" content="#101018"/>
+<title>IV</title>
+<link rel="manifest" href="manifest-forest.webmanifest"/>
+<link rel="apple-touch-icon" sizes="180x180" href="icon-forest.png"/>
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="icon-forest.png"/>
+<link rel="icon" type="image/png" sizes="180x180" href="icon-forest.png"/>
+<script>
+(function(){
+  try{ localStorage.setItem("iv_app_icon", "forest"); }catch(e){}
+  var isStandalone = (window.navigator && window.navigator.standalone === true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if (isStandalone) {
+    location.replace("app.html?v=20261220-0020&t=" + Date.now());
+  }
+})();
+</script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;min-height:100%;background:#101018;color:#f4f0e8;font-family:system-ui,-apple-system,"Cairo",sans-serif}
+  body{display:flex;align-items:center;justify-content:center;padding:24px;min-height:100vh}
+  .card{width:100%;max-width:360px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .icon{width:108px;height:108px;border-radius:24px;display:block;margin:0 auto 16px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+  h1{margin:0 0 6px;font-size:19px;font-weight:800}
+  p{margin:0 0 18px;font-size:13px;line-height:1.7;color:rgba(244,240,232,.76)}
+  .steps{text-align:right;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;margin-bottom:20px;font-size:13px;line-height:1.9}
+  .btn{display:block;width:100%;padding:13px 16px;border-radius:16px;text-decoration:none;font-weight:800;font-size:14px;background:#e8c36a;color:#1a140c}
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="icon" src="data:image/png;base64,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" alt="IV الأخضر"/>
+    <h1>تثبيت أيقونة «الأخضر»</h1>
+    <p>هذه الصفحة مخصصة لحفظ الاختصار باللوقو المختار مباشرة على شاشة iPhone الرئيسية.</p>
+    <div class="steps">
+      1. اضغط زر <b>المشاركة</b> في Safari أسفل الشاشة.<br/>
+      2. اختر <b>إضافة إلى الشاشة الرئيسية</b>.<br/>
+      3. سيظهر لك اللوقو المختار مباشرة ثم اضغط <b>إضافة</b>.
+    </div>
+    <a class="btn" href="app.html?v=20261220-0020">العودة إلى التطبيق</a>
+  </div>
+</body>
+</html>
