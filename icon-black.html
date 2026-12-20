@@ -15,15 +15,18 @@
 <title>IV</title>
 <link rel="manifest" href="manifest-black.webmanifest"/>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-black.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="icon-black.png"/>
+<link rel="apple-touch-icon" sizes="120x120" href="icon-black.png"/>
 <link rel="apple-touch-icon-precomposed" sizes="180x180" href="icon-black.png"/>
 <link rel="icon" type="image/png" sizes="180x180" href="icon-black.png"/>
 <script>
 (function(){
   try{ localStorage.setItem("iv_app_icon", "black"); }catch(e){}
+  var forceInstall = location.search.indexOf("install=1") !== -1;
   var isStandalone = (window.navigator && window.navigator.standalone === true) ||
     (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
-  if (isStandalone) {
-    location.replace("app.html?v=20261220-0020&t=" + Date.now());
+  if (isStandalone && !forceInstall) {
+    location.replace("app.html?v=20261220-0032&t=" + Date.now());
   }
 })();
 </script>
@@ -36,6 +39,7 @@
   h1{margin:0 0 6px;font-size:19px;font-weight:800}
   p{margin:0 0 18px;font-size:13px;line-height:1.7;color:rgba(244,240,232,.76)}
   .steps{text-align:right;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;margin-bottom:20px;font-size:13px;line-height:1.9}
+  .note{margin:0 0 14px;font-size:11.5px;color:#e8c36a;line-height:1.6}
   .btn{display:block;width:100%;padding:13px 16px;border-radius:16px;text-decoration:none;font-weight:800;font-size:14px;background:#e8c36a;color:#1a140c}
 </style>
 </head>
@@ -45,11 +49,12 @@
     <h1>تثبيت أيقونة «الأسود»</h1>
     <p>هذه الصفحة مخصصة لحفظ الاختصار باللوقو المختار مباشرة على شاشة iPhone الرئيسية.</p>
     <div class="steps">
-      1. اضغط زر <b>المشاركة</b> في Safari أسفل الشاشة.<br/>
-      2. اختر <b>إضافة إلى الشاشة الرئيسية</b>.<br/>
-      3. سيظهر لك اللوقو المختار مباشرة ثم اضغط <b>إضافة</b>.
+      1. افتح هذه الصفحة في متصفح <b>Safari</b> (وليس الاختصار القديم).<br/>
+      2. اضغط زر <b>المشاركة</b> في أسفل Safari.<br/>
+      3. اختر <b>إضافة إلى الشاشة الرئيسية</b> ثم <b>إضافة</b>.
     </div>
-    <a class="btn" href="app.html?v=20261220-0020">العودة إلى التطبيق</a>
+    <div class="note">مهم: احذف الاختصار القديم من شاشة الهاتف أولاً ثم أضف الجديد من هذه الصفحة.</div>
+    <a class="btn" href="app.html?v=20261220-0032">العودة إلى التطبيق</a>
   </div>
 </body>
 </html>
